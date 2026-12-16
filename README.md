@@ -1,0 +1,32 @@
+# BU7154 Group 02 — Airbnb review counts in London and Barcelona
+
+This repository contains the two executed notebooks supporting the Group 02 report for Foundations of Business Analytics. The analysis uses the 17 September 2026 Inside Airbnb snapshot and the final expanded sentiment run from 13 December 2026. Cumulative review counts are a proxy for booking activity. The fitted models estimate associations.
+
+## Notebooks
+
+| City | Executed notebook | Listings in Model A | Listings in final Model B |
+| --- | --- | ---: | ---: |
+| London | [London analysis](notebooks/BU7154%20Group%2002%20London%20fresh%20VADER.ipynb) | 50,000 | 38,308 |
+| Barcelona | [Barcelona analysis](notebooks/BU7154%20Group%2002%20Barcelona%20sentiment%20expansion.ipynb) | 15,236 | 11,846 |
+
+Each notebook contains the code, inputs and saved outputs for its city. Cell 18 presents the final expanded-sample Model B. The sensitivity section compares expanded scoring, the initial translation sample and English-only scoring. It reports fits for all eligible listings under each rule and separate fits on the same listings. The verification section compares six Model B fits per city with the archived estimates and exports the results as a ZIP.
+
+## Run the analysis
+
+**Google Colab.** Download a notebook from the table, upload it to Colab, choose a CPU runtime and select **Run all**. The first cell installs `statsmodels` if needed.
+
+**Local Jupyter.** The notebooks were verified with Python 3.12. Install the pinned analysis dependencies and launch Jupyter from this repository:
+
+```sh
+python -m pip install -r requirements.txt
+python -m pip install notebook
+jupyter notebook
+```
+
+Open either file in `notebooks/` and run all cells from the first cell. The final cell prints the results ZIP path, also available as `output_file`.
+
+The default run starts from embedded, pseudonymised numeric listing variables and previously computed VADER review scores. It rebuilds listing-level sentiment measures and refits the models. The source-text audit cells require the group's separate source files. Translation and original text scoring were completed upstream.
+
+## Data attribution
+
+Source: [Inside Airbnb](https://insideairbnb.com/get-the-data/), London and Barcelona snapshots dated 17 September 2026. The notebooks contain derived inputs with replacement identifiers.

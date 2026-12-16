@@ -1,0 +1,9 @@
+# Versions used for analysis verification with Python 3.12
+numpy==2.0.2
+pandas==2.3.3
+scipy==1.13.1
+matplotlib==3.9.4
+statsmodels==0.14.5
+ipython==9.19.1
+ipykernel==6.31.0
+matplotlib-inline==0.2.2
