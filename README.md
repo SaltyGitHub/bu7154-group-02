@@ -9,13 +9,13 @@ This repository contains the two executed notebooks supporting the Group 02 repo
 | London | [London analysis](notebooks/BU7154%20Group%2002%20London%20fresh%20VADER.ipynb) | 50,000 | 38,308 |
 | Barcelona | [Barcelona analysis](notebooks/BU7154%20Group%2002%20Barcelona%20sentiment%20expansion.ipynb) | 15,236 | 11,846 |
 
-Each notebook contains the code, inputs and saved outputs for its city. Cell 18 presents the final expanded-sample Model B. The sensitivity section compares expanded scoring, the initial translation sample and English-only scoring. It reports fits for all eligible listings under each rule and separate fits on the same listings. The verification section compares six Model B fits per city with the archived estimates and exports the results as a ZIP.
+Each notebook contains the analysis code and saved outputs for its city. The two compressed input files are in the [data folder](data/). Cell 18 presents the final expanded-sample Model B. The sensitivity section compares expanded scoring, the initial translation sample and English-only scoring. It reports fits for all eligible listings under each rule and separate fits on the same listings. The verification section compares six Model B fits per city with the archived estimates and exports the results as a ZIP.
 
 ## Run the analysis
 
-**Google Colab.** Download a notebook from the table, upload it to Colab, choose a CPU runtime and select **Run all**. The first cell installs `statsmodels` if needed.
+**Google Colab.** Download a notebook from the table, upload it to Colab, choose a CPU runtime and select **Run all**. The first code cell installs `statsmodels` if needed. The notebook automatically downloads its input file from a pinned GitHub commit if the file is unavailable locally.
 
-**Local Jupyter.** The notebooks were verified with Python 3.12. Install the pinned analysis dependencies and launch Jupyter from this repository:
+**Local Jupyter.** Clone or download the whole repository so the `notebooks/` and `data/` folders stay together. The notebooks were verified with Python 3.12. From the repository root, install the pinned analysis dependencies and launch Jupyter.
 
 ```sh
 python -m pip install -r requirements.txt
@@ -23,10 +23,10 @@ python -m pip install notebook
 jupyter notebook
 ```
 
-Open either file in `notebooks/` and run all cells from the first cell. The final cell prints the results ZIP path, also available as `output_file`.
+Open either file in `notebooks/` and run all cells from the first cell. The verification cell prints the results ZIP path, also available as `output_file`.
 
-The default run starts from embedded, pseudonymised numeric listing variables and previously computed VADER review scores. It rebuilds listing-level sentiment measures and refits the models. The source-text audit cells require the group's separate source files. Translation and original text scoring were completed upstream.
+The loader verifies the input file's SHA-256 checksum. The default run uses pseudonymised numeric listing variables and previously computed VADER review scores to rebuild listing-level sentiment measures and refit the models. The source-text audit cells require the group's separate source files. Translation and original text scoring were completed upstream.
 
 ## Data attribution
 
-Source: [Inside Airbnb](https://insideairbnb.com/get-the-data/), London and Barcelona snapshots dated 17 September 2026. The notebooks contain derived inputs with replacement identifiers.
+The input files contain derived data with replacement identifiers from the London and Barcelona snapshots dated 17 September 2026. [Inside Airbnb](https://insideairbnb.com/get-the-data/)
