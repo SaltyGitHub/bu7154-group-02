@@ -11,6 +11,8 @@ This repository contains the two executed notebooks supporting the Group 02 repo
 
 Each notebook contains the analysis code and saved outputs for its city. The two compressed input files are in the [data folder](data/). Cell 18 presents the final expanded-sample Model B. The sensitivity section compares expanded scoring, the initial translation sample and English-only scoring. It reports fits for all eligible listings under each rule and separate fits on the same listings. The verification section compares six Model B fits per city with the archived estimates and exports the results as a ZIP.
 
+Both notebooks retain listings with missing host tenure and use the median tenure. These cases come from just one host in each city, so the models omit the missing-tenure indicator. The Barcelona reference estimates were refitted on 17 December using the original input rows. The London reference estimates are unchanged. London Cell 9 documents the Mornington Hotel example and includes an optional check against the private source files.
+
 ## Run the analysis
 
 **Google Colab.** Download a notebook from the table, upload it to Colab, choose a CPU runtime and select **Run all**. The first code cell installs `statsmodels` if needed. The notebook automatically downloads its input file from a pinned GitHub commit if the file is unavailable locally.
